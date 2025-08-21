@@ -1,0 +1,40 @@
+@ToDoListApi_HostAddress = http://localhost:5133
+
+GET {{ToDoListApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+### Отримати всі завдання
+GET {{ToDoListApi_HostAddress}}/task
+Accept: application/json
+
+###
+
+### Додати нове завдання
+POST {{ToDoListApi_HostAddress}}/task
+Content-Type: application/json
+
+{
+  "taskDate": "2025-08-06",
+  "taskName": "Вивчити ASP.NET",
+  "isCompleted": false
+}
+
+###
+
+### Оновити завдання (замінити :id на справжній GUID)
+PUT {{ToDoListApi_HostAddress}}/task/57af35df-2c1d-47d7-a391-b2385687f683
+Content-Type: application/json
+
+{
+  "taskDate": "2025-08-07",
+  "taskName": "Оновлене завдання",
+  "isCompleted": true
+}
+
+###
+
+### Видалити завдання (замінити :id на справжній GUID)
+DELETE {{ToDoListApi_HostAddress}}/task/57af35df-2c1d-47d7-a391-b2385687f683
+
+###
